@@ -1,6 +1,6 @@
 [package]
 name = "driftdns"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Cloudflare DDNS updater for home connections with changing IPv6 prefixes"
 license = "MIT"
