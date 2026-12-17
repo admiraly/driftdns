@@ -1,0 +1,16 @@
+services:
+  driftdns:
+    image: ghcr.io/admiraly/driftdns:latest
+    network_mode: host # needed to see the host's public IPv6 address
+    restart: unless-stopped
+    read_only: true
+    user: "568:568"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    environment:
+      CLOUDFLARE_API_TOKEN: "PASTE_TOKEN_HERE"
+      DOMAINS: "nas.example.com"
+      TZ: "Europe/Berlin"
+      # LISTEN: "192.168.1.10:8053"
+      # NOTIFY_URL: "https://ntfy.sh/your-private-topic"
